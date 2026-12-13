@@ -265,6 +265,33 @@ main > section:not(.portrait) { padding: clamp(1.25rem, 3vw, 2.5rem) var(--readi
 .career-affiliation a:hover, .career-detail a:hover { text-decoration-color: currentColor; }
 .career-place, .career-detail { color: var(--muted); }
 .career-detail { max-width: 89ch; margin-top: .45rem; }
+.doctoral-cover { display: none; }
+@media (min-width: 52.01rem) {
+  #experience-title {
+    grid-area: 1 / 1;
+    z-index: 1;
+    background: var(--panel);
+    padding-bottom: 1rem;
+    box-shadow: 0 -1rem var(--panel);
+  }
+  #experience .career-list {
+    grid-area: 1 / 1 / 2 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    border-top: 0;
+  }
+  #experience .career-entry { grid-column: 2; }
+  #experience .career-entry:first-child { border-top: 2px solid var(--ink); }
+  .doctoral-cover {
+    display: block;
+    grid-area: 2 / 1;
+    align-self: start;
+    margin: 1.25rem 0 0;
+  }
+  .doctoral-cover img { display: block; width: 100%; height: auto; cursor: zoom-in; border: 1px solid var(--line); }
+  .doctoral-cover figcaption { margin-top: .55rem; font-size: .82rem; line-height: 1.5; color: var(--muted); }
+  .doctoral-cover figcaption a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+}
 @media (max-width: 52rem) {
   .career-section { display: block; }
   .career-section > h2 { position: static; border: 0; padding: 0 0 .85rem; }
@@ -467,3 +494,16 @@ main > section:not(.portrait) { padding: clamp(1.25rem, 3vw, 2.5rem) var(--readi
   cursor: pointer;
 }
 html:has(.photo-viewer[open]) { overflow: hidden; }
+
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.satnex-credit { display: inline-flex; align-items: center; gap: .25rem; color: var(--muted); font-size: .82rem; }
+.satnex-credit img { display: block; width: 4.5rem; height: auto; }
+
+#projects .research-item-copy p a, .satnex-credit a[href*="satnex-v"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.project-institutions { display: inline-flex; align-items: center; gap: .65rem; }
+.project-institutions img { display: block; width: 2rem; height: 2rem; object-fit: contain; }
+.project-institutions a:hover { opacity: .8; }

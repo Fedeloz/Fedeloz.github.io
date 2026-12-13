@@ -1,0 +1,11 @@
+/Federico_Lozano-Cuadra/
+*.tex
+*.pdf
+*.command
+*.py
+__pycache__/
+.DS_Store
+/AGENTS.md
+/TODO.md
+/tmp/
+/Fede_Profile_NASA_square.jpg
