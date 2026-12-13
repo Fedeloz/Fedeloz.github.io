@@ -322,7 +322,8 @@ main > section:not(.portrait) { padding: clamp(1.25rem, 3vw, 2.5rem) var(--readi
   object-fit: contain;
   background: var(--paper);
 }
-#hackspain-award .archive-photo img, #hackspain .archive-photo img { height: auto; aspect-ratio: auto; object-fit: contain; }
+#hackspain-award .archive-photo img { height: auto; aspect-ratio: auto; object-fit: contain; }
+#hackspain .archive-photo img, #farmsat .archive-photo img { aspect-ratio: 1280 / 719; object-fit: cover; }
 .award-item figcaption, .venture-photos figcaption, .press-feature figcaption { color:var(--muted); font-size:.78rem; margin-top:.35rem; }
 
 @media (min-width: 721px) {
