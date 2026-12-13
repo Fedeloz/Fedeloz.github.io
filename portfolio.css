@@ -386,20 +386,22 @@ main > section:not(.portrait) { padding: clamp(1.25rem, 3vw, 2.5rem) var(--readi
 
 .profile-text p + p { margin-top:.8em; }
 .profile-text a, .press-feature figcaption a { color:var(--accent); text-decoration:underline; text-underline-offset:.2em; }
-.review-columns h3 { font-size:1.1rem; margin-bottom:.7rem; }
-.review-columns { list-style: none; margin: 0; padding: 0; }
-.review-columns li + li h3 { margin-top: .8rem; }
+#reviewer h3 { font-size: 1.1rem; margin-bottom: .7rem; }
+#review-conferences { margin-top: 1.25rem; }
+.review-columns, .review-venues { list-style: none; margin: 0; padding: 0; }
+#reviewer li { padding: .38rem 0; }
 @media (min-width: 40.0625rem) {
-  .review-columns.balanced {
+  .review-columns.balanced, .review-venues {
     display: grid;
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+  }
+  .review-columns.balanced {
     grid-auto-flow: column;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(var(--review-rows), auto);
-    column-gap: clamp(1.5rem, 4vw, 3rem);
-    align-items: end;
   }
+  .review-venues { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.review-columns li { padding:.38rem 0; }
 .press-feature { width:32%; max-width:23rem; margin:0 0 1.5rem 2rem; background:none; border:0; box-shadow:none; border-radius:0; }
 .press-feature-image img { height:auto; border:1px solid var(--line); }
 .press-feature figcaption { padding:.2rem 0; }
