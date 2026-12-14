@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MeshMinds builds mission intelligence for autonomous teams beyond connectivity. MeshMind Core is a deployable AI edge module for rovers, drones, and robotic fleets operating under delayed, degraded, or denied communications.">
+<title>Mesh Minds — Mission intelligence beyond connectivity</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Ccircle cx='34' cy='32' r='24' fill='%23d8d8cf'/%3E%3Ccircle cx='44' cy='20' r='4' fill='%238f918a' opacity='.7'/%3E%3Ccircle cx='26' cy='29' r='5' fill='%23989a92' opacity='.62'/%3E%3Ccircle cx='42' cy='42' r='6' fill='%23878982' opacity='.58'/%3E%3Ccircle cx='24' cy='46' r='3' fill='%23a8aaa1' opacity='.6'/%3E%3Cpath d='M18 14a24 24 0 0 0 28 39A24 24 0 1 1 18 14Z' fill='%23000000' opacity='.24'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --bg-soft: #05070e;
+    --bg-elevated: #0a0c14;
+    --panel: rgba(9, 11, 18, 0.78);
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --dim: #6e6e73;
+    --accent: #d4e04a;
+    --accent-bright: #e4ef5d;
+    --accent-soft: rgba(212, 224, 74, 0.1);
+    --accent-border: rgba(212, 224, 74, 0.24);
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.14);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --max-width: 1440px;
+    --section-x: 72px;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgba(212, 224, 74, 0.28);
+    color: var(--text);
+  }
+
+  body {
+    min-width: 320px;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(26, 32, 64, 0.22), transparent 34%),
+      radial-gradient(circle at 88% 8%, rgba(212, 224, 74, 0.07), transparent 26%),
+      radial-gradient(circle at 50% 100%, rgba(20, 24, 42, 0.35), transparent 42%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.011em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .mono {
+    font-family: "JetBrains Mono", "SF Mono", monospace;
+  }
+
+  .page-shell {
+    overflow: hidden;
+  }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border-bottom: 0.5px solid var(--line);
+  }
+
+  .nav-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 18px var(--section-x);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-logo {
+    display: block;
+    width: auto;
+    height: 28px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .nav-links a {
+    position: relative;
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+  }
+
+  .nav-links a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-links a:hover,
+  .btn-ghost:hover,
+  .footer-col-links a:hover {
+    color: var(--text);
+  }
+
+  .nav-cta,
+  .btn-primary,
+  .btn-ghost-outline {
+    border-radius: 999px;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-cta {
+    font-size: 12.5px;
+    padding: 9px 18px;
+    border: 0.5px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .nav-cta:hover,
+  .btn-ghost-outline:hover {
+    border-color: var(--accent-border);
+    background: rgba(255, 255, 255, 0.03);
+    transform: translateY(-1px);
+  }
+
+  .hero,
+  .immersive {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero {
+    min-height: min(920px, 100svh);
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .hero-bg,
+  .immersive-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-bg {
+    z-index: 0;
+    opacity: 1;
+    transition: opacity 1s ease;
+  }
+
+  .hero.moon-ready .hero-bg {
+    opacity: 0.28;
+  }
+
+  .moon-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+
+  .hero.moon-ready .moon-scene {
+    opacity: 1;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.46) 43%, rgba(0, 0, 0, 0.14) 100%),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.34) 45%, rgba(0, 0, 0, 0.52) 100%);
+  }
+
+  .hero-content,
+  .partners,
+  .platform,
+  .capabilities,
+  .product,
+  .demo,
+  .cta-final,
+  footer {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    position: relative;
+    width: 100%;
+    padding: 0 var(--section-x) 96px;
+    z-index: 4;
+    animation: fade-up 850ms ease both;
+  }
+
+  .eyebrow,
+  .section-eyebrow {
+    letter-spacing: 0.18em;
+    font-weight: 500;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .eyebrow .dot,
+  .swarm-live .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 18px rgba(212, 224, 74, 0.55);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  .h1 {
+    width: 100%;
+    margin-bottom: 32px;
+    font-size: 5rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  .accent {
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    margin-bottom: 48px;
+    max-width: 680px;
+    font-size: 1.25rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .hero-sub.deck-copy p {
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  .investment-snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 40px;
+    max-width: 720px;
+  }
+
+  .snapshot-item {
+    padding: 18px 20px;
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .snapshot-label {
+    margin-bottom: 10px;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--dim);
+    font-weight: 500;
+  }
+
+  .snapshot-value {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .snapshot-item .snapshot-value + .snapshot-value {
+    margin-top: 6px;
+  }
+
+  .market-scan {
+    display: grid;
+    gap: 14px;
+    margin-top: 20px;
+    list-style: none;
+  }
+
+  .market-scan li {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.58;
+    padding-left: 16px;
+    border-left: 2px solid rgba(212, 224, 74, 0.35);
+  }
+
+  .market-scan strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .why-now {
+    margin-top: 72px;
+    margin-bottom: 72px;
+  }
+
+  .why-now-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .why-now-item {
+    padding: 24px 22px;
+  }
+
+  .why-now-item h3 {
+    margin-bottom: 10px;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .why-now-item p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .why-now-item .source-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 11px;
+  }
+
+  .product-diagram {
+    margin-top: 72px;
+    padding: 28px 28px 22px;
+    overflow: hidden;
+  }
+
+  .product-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .diagram-caption {
+    margin-top: 16px;
+    color: var(--dim);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+
+  .collab-logos {
+    max-width: 920px;
+    margin: 0 auto 56px;
+    text-align: center;
+  }
+
+  .collab-logos-label {
+    display: block;
+    margin-bottom: 22px;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--dim);
+    font-weight: 500;
+  }
+
+  .collab-logos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .institution-badge {
+    display: grid;
+    gap: 8px;
+    padding: 22px 16px;
+    text-align: center;
+  }
+
+  .institution-mark {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+
+  .institution-name {
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .founder-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 18px;
+    margin-top: 22px;
+  }
+
+  .founder-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.18);
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+
+  .founder-links a:hover {
+    color: var(--accent);
+    text-decoration-color: rgba(212, 224, 74, 0.55);
+  }
+
+  .contact-ask {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .footer-external-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer-external-links a {
+    transition: color 0.2s ease;
+  }
+
+  .footer-external-links a:hover {
+    color: var(--text);
+  }
+
+  .cta-row,
+  .cta-row-center {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .btn-primary,
+  .btn-ghost,
+  .btn-ghost-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    padding: 15px 28px;
+    background: var(--accent);
+    color: #0a0a0a;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow:
+      0 0 0 1px rgba(212, 224, 74, 0.18),
+      0 12px 40px rgba(212, 224, 74, 0.16);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-bright);
+    box-shadow:
+      0 0 0 1px rgba(228, 239, 93, 0.28),
+      0 16px 48px rgba(212, 224, 74, 0.22);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    padding: 15px 8px;
+    color: var(--muted);
+    font-size: 14px;
+    transition: color 0.2s ease;
+  }
+
+  .telemetry {
+    position: absolute;
+    right: var(--section-x);
+    bottom: 48px;
+    z-index: 4;
+    text-align: right;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--dim);
+  }
+
+  .telemetry .live {
+    margin-top: 8px;
+    color: var(--accent);
+  }
+
+  .partners {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    align-items: center;
+    padding: 36px 72px;
+    border-top: 0.5px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 0.5px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .partners-label,
+  .footer-col-head,
+  .product-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--dim);
+    font-weight: 500;
+  }
+
+  .partners-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 20px 40px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .manifesto {
+    position: relative;
+    overflow: hidden;
+    padding: 220px 72px 200px;
+    text-align: center;
+  }
+
+  .manifesto-bg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .manifesto-inner {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 0.5px solid var(--accent-border);
+    border-radius: 999px;
+    background: var(--accent-soft);
+    font-size: 11px;
+    color: var(--accent);
+  }
+
+  .surface-cell {
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.008) 100%),
+      var(--bg-elevated);
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .surface-cell:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+  }
+
+  .section-divider {
+    position: relative;
+    border-top: 0.5px solid var(--line);
+  }
+
+  .section-divider::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(520px, 42%);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 224, 74, 0.32), transparent);
+  }
+
+  .h2-large {
+    margin-top: 32px;
+    font-size: 4.5rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .muted {
+    color: var(--dim);
+  }
+
+  .headline-prefix {
+    color: var(--dim);
+  }
+
+  .market-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 72px;
+    margin-bottom: 64px;
+  }
+
+  .market-stat {
+    padding: 34px 30px;
+    text-align: center;
+  }
+
+  .market-stat-label {
+    margin-bottom: 18px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--dim);
+    font-weight: 500;
+  }
+
+  .market-stat-value {
+    font-size: 2.4rem;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .market-stat-value .accent {
+    font-size: 0.72em;
+  }
+
+  .market-stat-desc {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .market-stat-source {
+    margin-top: 10px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .source-link {
+    color: var(--dim);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.18);
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+
+  .source-link:hover {
+    color: var(--accent);
+    text-decoration-color: rgba(212, 224, 74, 0.55);
+  }
+
+  .deck-copy p + p {
+    margin-top: 16px;
+  }
+
+  .deck-bullets {
+    display: grid;
+    gap: 18px;
+    padding: 32px 34px;
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--panel);
+  }
+
+  .deck-bullets li {
+    list-style: none;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.58;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .deck-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateY(-50%);
+  }
+
+  .product-tagline {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .product-footnote {
+    margin-top: 40px;
+    padding: 28px 32px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.6;
+    border-left: 2px solid var(--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: rgba(212, 224, 74, 0.04);
+  }
+
+  .team-detail {
+    padding: 0 var(--section-x) 140px;
+  }
+
+  .team-profile {
+    max-width: 760px;
+    margin: 0 auto 72px;
+    padding: 40px 36px;
+    text-align: center;
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-lg);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%),
+      var(--bg-elevated);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+  }
+
+  .team-profile h3 {
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+
+  .team-profile p {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .team-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+
+  .team-pillar {
+    padding: 34px 30px;
+  }
+
+  .team-pillar h4 {
+    margin-bottom: 18px;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .team-pillar ul {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+  }
+
+  .team-pillar li {
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .team-detail-copy {
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.62;
+    text-align: center;
+  }
+
+  .team-detail-copy p + p {
+    margin-top: 16px;
+  }
+
+  .platform {
+    padding: 140px var(--section-x) 180px;
+  }
+
+  .platform-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(420px, 1.5fr);
+    gap: 96px;
+    align-items: start;
+  }
+
+  .platform-head h2,
+  .capabilities-head h2,
+  .cta-final h2,
+  .demo-copy h2,
+  .product-copy h2,
+  .immersive-inner h2 {
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+
+  .platform-head h2 {
+    margin: 28px 0 28px;
+    font-size: 3.5rem;
+    line-height: 1.02;
+  }
+
+  .platform-head p,
+  .product-copy p,
+  .product-detail p,
+  .demo-copy p,
+  .immersive-inner p,
+  .footer-brand p {
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .platform-head p {
+    font-size: 17px;
+  }
+
+  .platform-tags {
+    margin-top: 22px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--dim);
+    line-height: 1.7;
+  }
+
+  .platform-visual {
+    display: grid;
+    gap: 40px;
+  }
+
+  .problem-diagram {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 24px 20px;
+    overflow: hidden;
+  }
+
+  .problem-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .problem-scenario {
+    margin: 0 0 20px;
+    font-size: 15px;
+    line-height: 1.58;
+    letter-spacing: -0.018em;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .problem-scenario strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .problem-scenario strong.accent {
+    color: var(--accent);
+  }
+
+  .problem-legend-divider {
+    margin: 20px 0 16px;
+    border-top: 0.5px solid var(--line);
+  }
+
+  .problem-legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    font-family: "JetBrains Mono", "SF Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--dim);
+    line-height: 1.4;
+  }
+
+  .problem-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .problem-legend-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .problem-legend-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .layer-row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: 28px;
+    align-items: start;
+    padding: 38px 0;
+    border-top: 0.5px solid var(--line-strong);
+  }
+
+  .layer-row:last-child {
+    border-bottom: 0.5px solid var(--line-strong);
+  }
+
+  .layer-num {
+    padding-top: 6px;
+    font-size: 12px;
+    color: var(--dim);
+  }
+
+  .layer-row h3 {
+    margin-bottom: 12px;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .layer-row p {
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.58;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+  }
+
+  .status::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .immersive {
+    min-height: 720px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 0;
+  }
+
+  .immersive-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1000px;
+    padding: 0 var(--section-x);
+  }
+
+  .immersive-inner h2 {
+    margin-top: 28px;
+    font-size: 4rem;
+    line-height: 1.02;
+  }
+
+  .immersive-inner p {
+    margin: 28px auto 0;
+    font-size: 18px;
+  }
+
+  .immersive-coords,
+  .immersive-mark {
+    position: absolute;
+    bottom: 44px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--dim);
+  }
+
+  .immersive-coords {
+    left: var(--section-x);
+  }
+
+  .immersive-mark {
+    right: var(--section-x);
+  }
+
+  .capabilities {
+    padding: 140px var(--section-x) 160px;
+  }
+
+  .capabilities-head {
+    text-align: center;
+  }
+
+  .capabilities-head {
+    margin-bottom: 96px;
+  }
+
+  .capabilities-head h2 {
+    margin: 32px auto 0;
+    font-size: 4rem;
+    line-height: 1.04;
+  }
+
+  .capabilities-lead {
+    margin: 28px auto 0;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.58;
+    text-align: left;
+  }
+
+  .use-case-group {
+    margin-top: 56px;
+  }
+
+  .use-case-group + .use-case-group {
+    margin-top: 40px;
+  }
+
+  .use-case-group .section-eyebrow {
+    margin-bottom: 20px;
+  }
+
+  .market-footnote {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.58;
+    text-align: left;
+  }
+
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .cap-cell {
+    min-height: 0;
+    padding: 40px 34px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .cap-visual {
+    height: 112px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+  }
+
+  .cap-cell h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .cap-cell p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.62;
+  }
+
+  .product {
+    padding: 140px var(--section-x) 120px;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: minmax(320px, 0.9fr) minmax(520px, 1.2fr);
+    gap: 84px;
+    align-items: start;
+  }
+
+  .product-copy h2 {
+    margin-top: 28px;
+    font-size: 3.5rem;
+    line-height: 1.05;
+  }
+
+  .product-copy p {
+    margin-top: 26px;
+    font-size: 17px;
+  }
+
+  .product-detail {
+    border-top: 0.5px solid var(--line-strong);
+  }
+
+  .product-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.42fr) minmax(0, 1fr);
+    gap: 36px;
+    padding: 28px 24px;
+    border-bottom: 0.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s ease;
+  }
+
+  .product-row:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .product-row h3 {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .product-row p {
+    font-size: 15px;
+  }
+
+  .product-proof {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 84px;
+  }
+
+  .proof-item {
+    min-height: 220px;
+    padding: 34px 30px;
+  }
+
+  .proof-item h3 {
+    margin-top: 26px;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .proof-item p {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.58;
+  }
+
+  .demo {
+    padding: 120px var(--section-x) 80px;
+  }
+
+  .demo-intro {
+    margin-bottom: 72px;
+  }
+
+  .demo-intro h2,
+  .demo-copy h2 {
+    margin-top: 28px;
+    font-size: 3.5rem;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .demo-intro p,
+  .product-copy .deck-copy p,
+  .platform-head .deck-copy p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .demo-intro .deck-copy p + p,
+  .product-copy .deck-copy p + p,
+  .platform-head .deck-copy p + p {
+    margin-top: 16px;
+  }
+
+  .demo .product-proof {
+    margin-top: 0;
+    margin-bottom: 96px;
+  }
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.9fr) minmax(420px, 1.1fr);
+    gap: 84px;
+    align-items: start;
+    padding-top: 72px;
+    border-top: 0.5px solid var(--line-strong);
+  }
+
+  .demo-copy p {
+    margin-top: 24px;
+    font-size: 17px;
+  }
+
+  .demo-form {
+    display: grid;
+    gap: 22px;
+    padding: 36px;
+    border: 0.5px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%),
+      rgba(5, 7, 14, 0.82);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .field,
+  .field-wide {
+    display: grid;
+    gap: 9px;
+  }
+
+  .field-wide {
+    grid-column: 1 / -1;
+  }
+
+  .field label,
+  .field-wide label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--dim);
+  }
+
+  .demo-form input,
+  .demo-form select,
+  .demo-form textarea {
+    width: 100%;
+    border: 0.5px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.45);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    letter-spacing: 0;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .demo-form input,
+  .demo-form select {
+    min-height: 48px;
+    padding: 0 14px;
+  }
+
+  .demo-form textarea {
+    min-height: 132px;
+    resize: vertical;
+    padding: 14px;
+  }
+
+  .demo-form input:focus,
+  .demo-form select:focus,
+  .demo-form textarea:focus {
+    border-color: rgba(212, 224, 74, 0.7);
+    background: rgba(0, 0, 0, 0.62);
+  }
+
+  .demo-form button {
+    border: none;
+    cursor: pointer;
+  }
+
+  .form-note {
+    color: var(--dim);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .cta-final {
+    padding: 160px var(--section-x) 200px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-final::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(212, 224, 74, 0.08), transparent 48%),
+      radial-gradient(circle at 50% 100%, rgba(26, 32, 64, 0.22), transparent 55%);
+  }
+
+  .cta-final h2,
+  .cta-row-center {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-final h2 {
+    margin: 0 auto 48px;
+    font-size: 4.5rem;
+    line-height: 1.08;
+  }
+
+  .btn-ghost-outline {
+    padding: 17px 32px;
+    border: 0.5px solid rgba(255, 255, 255, 0.22);
+    color: var(--text);
+    font-size: 14.5px;
+  }
+
+  footer {
+    padding: 80px var(--section-x) 48px;
+    border-top: 0.5px solid var(--line);
+    background: linear-gradient(180deg, rgba(5, 7, 14, 0.4) 0%, transparent 100%);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+    gap: 56px;
+    margin-bottom: 72px;
+  }
+
+  .footer-brand p {
+    max-width: 360px;
+    margin-top: 20px;
+    font-size: 13px;
+  }
+
+  footer .brand-logo {
+    height: 24px;
+  }
+
+  .footer-col-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer-col-links a {
+    transition: color 0.2s ease;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    padding-top: 32px;
+    border-top: 0.5px solid rgba(255, 255, 255, 0.06);
+    color: var(--dim);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+
+  .swarm-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .cap-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .cap-cell {
+      min-height: 300px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .hero-content,
+    .eyebrow .dot,
+    .swarm-live .dot {
+      animation: none;
+    }
+
+    .surface-cell,
+    .btn-primary,
+    .nav-cta,
+    .btn-ghost-outline {
+      transition: none;
+    }
+
+    .surface-cell:hover,
+    .btn-primary:hover,
+    .nav-cta:hover,
+    .btn-ghost-outline:hover {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 1180px) {
+    :root {
+      --section-x: 36px;
+    }
+
+    .platform-grid,
+    .product-grid,
+    .demo-grid,
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cap-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-proof,
+    .market-stats,
+    .team-pillars,
+    .investment-snapshot,
+    .why-now-grid,
+    .collab-logos-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 820px) {
+    .nav-inner {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .hero {
+      min-height: 760px;
+      align-items: stretch;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero::after {
+      background:
+        linear-gradient(0deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.56) 48%, rgba(0, 0, 0, 0.34) 100%),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.2) 100%);
+    }
+
+    .telemetry,
+    .immersive-coords,
+    .immersive-mark {
+      position: static;
+      text-align: left;
+      margin-top: 28px;
+    }
+
+    .immersive-coords,
+    .immersive-mark {
+      max-width: calc(100% - 40px);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .telemetry {
+      padding: 0 36px 44px;
+    }
+
+    .partners {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .manifesto,
+    .capabilities,
+    .product,
+    .demo,
+    .cta-final {
+      padding-top: 120px;
+      padding-bottom: 120px;
+    }
+
+    .platform {
+      padding-bottom: 120px;
+    }
+
+    .layer-row {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .immersive {
+      height: auto;
+      min-height: 720px;
+      padding: 120px 0;
+      flex-direction: column;
+    }
+
+    .cap-grid,
+    .product-proof,
+    .market-stats,
+    .team-pillars,
+    .investment-snapshot,
+    .why-now-grid,
+    .collab-logos-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .product-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    :root {
+      --section-x: 20px;
+    }
+
+    .nav-inner,
+    .immersive-inner {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .manifesto {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .hero {
+      min-height: 700px;
+    }
+
+    .hero-content {
+      padding-bottom: 52px;
+    }
+
+    .telemetry {
+      display: none;
+    }
+
+    .partners {
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+
+    .cap-cell,
+    .proof-item,
+    .demo-form {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .cta-final {
+      padding-bottom: 140px;
+    }
+
+    .footer-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page-shell">
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Mesh Minds home">
+        <img class="brand-logo" src="assets/mesh-minds-logo-dark-web.svg" alt="Mesh Minds">
+      </a>
+      <div class="nav-links">
+        <a href="#platform">Problem</a>
+        <a href="#impact">Market</a>
+        <a href="#product">Product</a>
+        <a href="#innovation">Team</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="#contact">Pilot or invest</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <svg class="hero-bg" viewBox="0 0 1440 920" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="h-planet" cx="68%" cy="56%" r="52%">
+            <stop offset="0%" stop-color="#4e546e" stop-opacity="1"/>
+            <stop offset="22%" stop-color="#2e3446" stop-opacity="0.95"/>
+            <stop offset="48%" stop-color="#14172a" stop-opacity="0.85"/>
+            <stop offset="78%" stop-color="#08090f" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="h-term" cx="32%" cy="50%" r="58%">
+            <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+            <stop offset="42%" stop-color="#000000" stop-opacity="0.35"/>
+            <stop offset="72%" stop-color="#000000" stop-opacity="0.82"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="1"/>
+          </radialGradient>
+          <radialGradient id="h-rim" cx="84%" cy="28%" r="32%">
+            <stop offset="0%" stop-color="#d4e04a" stop-opacity="0.48"/>
+            <stop offset="30%" stop-color="#8a9530" stop-opacity="0.2"/>
+            <stop offset="70%" stop-color="#3a4018" stop-opacity="0.05"/>
+            <stop offset="100%" stop-color="#d4e04a" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="h-amb" cx="12%" cy="88%" r="40%">
+            <stop offset="0%" stop-color="#1a2040" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="h-vign" x1="0%" y1="55%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.95"/>
+          </linearGradient>
+          <filter id="h-grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4"/>
+            <feColorMatrix values="0 0 0 0 0.82 0 0 0 0 0.88 0 0 0 0 0.29 0 0 0 0.06 0"/>
+            <feComposite in2="SourceGraphic" operator="in"/>
+          </filter>
+        </defs>
+        <rect width="1440" height="920" fill="#000000"/>
+        <rect width="1440" height="920" fill="url(#h-amb)"/>
+        <circle cx="980" cy="490" r="660" fill="url(#h-planet)"/>
+        <circle cx="980" cy="490" r="660" fill="url(#h-term)"/>
+        <circle cx="980" cy="490" r="660" fill="url(#h-rim)"/>
+        <g stroke="#d4e04a" stroke-width="0.4" fill="none" opacity="0.3">
+          <ellipse cx="980" cy="490" rx="760" ry="230" transform="rotate(-16 980 490)"/>
+          <ellipse cx="980" cy="490" rx="860" ry="280" transform="rotate(-16 980 490)" opacity="0.5"/>
+          <ellipse cx="980" cy="490" rx="960" ry="330" transform="rotate(-16 980 490)" opacity="0.25"/>
+        </g>
+        <g fill="#f5f5f7">
+          <circle cx="120" cy="80" r="0.7" opacity="0.8"/>
+          <circle cx="260" cy="140" r="0.9" opacity="0.6"/>
+          <circle cx="380" cy="50" r="0.5" opacity="0.7"/>
+          <circle cx="540" cy="170" r="0.6" opacity="0.5"/>
+          <circle cx="80" cy="260" r="0.8" opacity="0.7"/>
+          <circle cx="1180" cy="100" r="1" opacity="0.85"/>
+          <circle cx="1320" cy="220" r="0.6" opacity="0.6"/>
+          <circle cx="1380" cy="80" r="0.5" opacity="0.5"/>
+          <circle cx="220" cy="380" r="0.6" opacity="0.5"/>
+          <circle cx="60" cy="520" r="0.7" opacity="0.6"/>
+          <circle cx="1400" cy="420" r="0.5" opacity="0.4"/>
+          <circle cx="1240" cy="600" r="0.7" opacity="0.5"/>
+          <circle cx="400" cy="720" r="0.6" opacity="0.4"/>
+        </g>
+        <line x1="72" y1="800" x2="380" y2="800" stroke="#f5f5f7" stroke-opacity="0.12" stroke-width="0.5"/>
+        <line x1="1060" y1="800" x2="1368" y2="800" stroke="#f5f5f7" stroke-opacity="0.12" stroke-width="0.5"/>
+        <rect width="1440" height="920" fill="url(#h-vign)"/>
+        <rect width="1440" height="920" fill="url(#h-grain)" opacity="0.45"/>
+      </svg>
+      <canvas class="moon-scene" id="moonScene" aria-hidden="true"></canvas>
+
+      <div class="hero-content">
+        <div class="eyebrow mono">
+          <span class="dot"></span>
+          <span>MESHMINDS</span>
+        </div>
+        <h1 class="h1">Mission intelligence for autonomous robotic teams <span class="accent">beyond connectivity.</span></h1>
+        <div class="hero-sub deck-copy">
+          <p>MeshMinds builds mission intelligence for autonomous teams beyond connectivity.</p>
+          <p>The next generation of robotic systems will not operate as isolated robots. They will operate as teams—rovers, drones, vehicles, and satellites performing remote perception and decentralized decision-making.</p>
+          <p>But many of these teams will operate where communication resources are limited and connectivity might be <span class="accent">delayed, degraded, or even denied.</span> That is where today's autonomy breaks.</p>
+        </div>
+        <div class="investment-snapshot">
+          <div class="snapshot-item surface-cell">
+            <div class="mono snapshot-label">STAGE</div>
+            <div class="snapshot-value">Pre-Seed</div>
+            <div class="snapshot-value">MVP</div>
+          </div>
+          <div class="snapshot-item surface-cell">
+            <div class="mono snapshot-label">NEAR-TERM GOAL</div>
+            <div class="snapshot-value">1–2 paid pilots in Earth or space applications</div>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="btn-primary" href="#product">Explore MeshMind Core</a>
+          <a class="btn-ghost-outline" href="#contact">Pilot or invest</a>
+          <a class="btn-ghost" href="#innovation">Meet the team</a>
+        </div>
+      </div>
+
+      <div class="telemetry mono">
+        <div>ROVERS · DRONES · VEHICLES · SATELLITES</div>
+        <div>LOCAL COORDINATION · MISSION GOALS</div>
+        <div class="live">OPERATES WHEN LINKS FAIL</div>
+      </div>
+    </section>
+
+    <section class="platform section-divider" id="platform">
+      <div class="platform-grid">
+        <div class="platform-head">
+          <div class="mono section-eyebrow">PROBLEM</div>
+          <h2>Autonomous teams fail <span class="accent">when the network fails.</span></h2>
+          <div class="deck-copy">
+            <p>This is not only an exploration problem. It appears in defense robotic teams, disaster response, maritime autonomy, remote infrastructure, and planetary exploration.</p>
+          </div>
+          <p class="platform-tags mono">Lunar exploration · Defense robotic teams · Disaster response · Maritime autonomy · Remote infrastructure</p>
+        </div>
+        <div class="platform-visual">
+          <ul class="deck-bullets">
+            <li>Human operators cannot scale with fleets of autonomous robots.</li>
+            <li>Centralized control breaks under latency, congestion, or denied connectivity.</li>
+            <li>Robots need to coordinate locally while still pursuing mission goals.</li>
+          </ul>
+          <div class="problem-diagram surface-cell" aria-label="Schematic of a rover in a crater with a broken link to the base station">
+            <p class="problem-scenario">A rover reaches resources <strong>inside a crater</strong> while terrain <strong class="accent">blocks the comms link</strong> back to base.</p>
+            <svg viewBox="0 0 560 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+              <title>Rover in a lunar crater with terrain blocking the base station link</title>
+              <defs>
+                <linearGradient id="lunar-regolith" x1="280" y1="132" x2="280" y2="200" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#b8b4a8" stop-opacity="0.14"/>
+                  <stop offset="100%" stop-color="#6e6b62" stop-opacity="0.05"/>
+                </linearGradient>
+                <radialGradient id="crater-shadow" cx="280" cy="174" r="88" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8a877c" stop-opacity="0.1"/>
+                  <stop offset="55%" stop-color="#3a3832" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#101218" stop-opacity="0.42"/>
+                </radialGradient>
+                <linearGradient id="lunar-horizon" x1="280" y1="60" x2="280" y2="132" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+                  <stop offset="85%" stop-color="#000000" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#b8b4a8" stop-opacity="0.07"/>
+                </linearGradient>
+                <g id="problem-rover">
+                  <rect x="0" y="0" width="20" height="7.5" rx="1.8" stroke="#f5f5f7" stroke-opacity="0.3" stroke-width="0.65"/>
+                  <circle cx="5" cy="9.5" r="2.3" stroke="#f5f5f7" stroke-opacity="0.22" stroke-width="0.6"/>
+                  <circle cx="15" cy="9.5" r="2.3" stroke="#f5f5f7" stroke-opacity="0.22" stroke-width="0.6"/>
+                  <line x1="10" y1="0" x2="10" y2="-6" stroke="#f5f5f7" stroke-opacity="0.28" stroke-width="0.5" stroke-linecap="round"/>
+                  <circle cx="10" cy="-6" r="1" fill="#d4e04a"/>
+                </g>
+              </defs>
+
+              <rect width="560" height="132" fill="url(#lunar-horizon)"/>
+
+              <!-- Lunar regolith beneath terrain -->
+              <path d="M 24 132
+                       L 96 132
+                       C 106 132, 114 128, 122 122
+                       C 130 116, 138 92, 152 84
+                       C 168 84, 215 172, 260 176
+                       C 275 178, 285 178, 300 176
+                       C 345 172, 392 84, 408 84
+                       C 422 92, 430 116, 438 122
+                       C 446 128, 454 132, 536 132
+                       L 536 200 L 24 200 Z"
+                    fill="url(#lunar-regolith)"/>
+
+              <!-- Main crater shadow -->
+              <path d="M 152 84
+                       C 168 84, 215 172, 260 176
+                       C 275 178, 285 178, 300 176
+                       C 345 172, 392 84, 408 84
+                       L 408 178 L 152 178 Z"
+                    fill="url(#crater-shadow)"/>
+
+              <!-- Micro-craters on the mare -->
+              <g stroke="#b8b4a8" stroke-opacity="0.16" stroke-width="0.55" fill="none">
+                <ellipse cx="46" cy="131.2" rx="4.5" ry="1.1"/>
+                <ellipse cx="118" cy="130.8" rx="3.2" ry="0.85"/>
+                <ellipse cx="468" cy="131" rx="5" ry="1.2"/>
+                <ellipse cx="512" cy="130.6" rx="3.8" ry="0.95"/>
+              </g>
+
+              <!-- Regolith speckles -->
+              <g fill="#c8c4b8" fill-opacity="0.12">
+                <circle cx="38" cy="134" r="0.45"/>
+                <circle cx="82" cy="136" r="0.35"/>
+                <circle cx="145" cy="133" r="0.4"/>
+                <circle cx="430" cy="135" r="0.4"/>
+                <circle cx="498" cy="134" r="0.35"/>
+                <circle cx="524" cy="136" r="0.45"/>
+              </g>
+
+              <!-- Terrain profile -->
+              <path d="M 24 132
+                       L 96 132
+                       C 106 132, 114 128, 122 122
+                       C 130 116, 138 92, 152 84
+                       C 168 84, 215 172, 260 176
+                       C 275 178, 285 178, 300 176
+                       C 345 172, 392 84, 408 84
+                       C 422 92, 430 116, 438 122
+                       C 446 128, 454 132, 536 132"
+                    stroke="#c8c4b8" stroke-opacity="0.42" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Sunlit crater rim -->
+              <path d="M 152 84
+                       C 168 84, 215 172, 260 176
+                       C 275 178, 285 178, 300 176"
+                    stroke="#ddd9cc" stroke-opacity="0.18" stroke-width="0.75" stroke-linecap="round"/>
+
+              <!-- Resource deposit in crater -->
+              <g fill="#d4e04a">
+                <circle cx="290" cy="171" r="1.6" fill-opacity="0.55"/>
+                <circle cx="297" cy="173" r="1.35" fill-opacity="0.45"/>
+                <circle cx="293" cy="174.5" r="1.1" fill-opacity="0.35"/>
+                <path d="M 301 172 L 303.5 169.5 L 306 172 L 303.5 174.5 Z" fill-opacity="0.5"/>
+                <path d="M 285 174.5 L 287 172 L 289 174.5 L 287 177 Z" fill-opacity="0.4"/>
+              </g>
+
+              <!-- Blocked comms link: dashed line between lander and rover antennas -->
+              <path d="M 72 88 L 270 159"
+                    stroke="#d4e04a" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="4 5"/>
+
+              <!-- Lunar lander base station -->
+              <g transform="translate(72 132) scale(0.82)" stroke="#f5f5f7" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="-11" y1="-16" x2="-18" y2="0" stroke-opacity="0.22" stroke-width="0.7"/>
+                <line x1="11" y1="-16" x2="18" y2="0" stroke-opacity="0.22" stroke-width="0.7"/>
+                <line x1="-6" y1="-16" x2="-11" y2="0" stroke-opacity="0.18" stroke-width="0.65"/>
+                <line x1="6" y1="-16" x2="11" y2="0" stroke-opacity="0.18" stroke-width="0.65"/>
+                <ellipse cx="-18" cy="0.5" rx="2.2" ry="0.8" stroke-opacity="0.2" stroke-width="0.6"/>
+                <ellipse cx="18" cy="0.5" rx="2.2" ry="0.8" stroke-opacity="0.2" stroke-width="0.6"/>
+                <ellipse cx="-11" cy="0.5" rx="1.8" ry="0.7" stroke-opacity="0.16" stroke-width="0.55"/>
+                <ellipse cx="11" cy="0.5" rx="1.8" ry="0.7" stroke-opacity="0.16" stroke-width="0.55"/>
+                <path d="M -13 -16 L 13 -16 L 14 -24 L -14 -24 Z" stroke-opacity="0.3" stroke-width="0.8" fill="none"/>
+                <line x1="-14" y1="-20" x2="14" y2="-20" stroke-opacity="0.16" stroke-width="0.55"/>
+                <rect x="-6" y="-40" width="12" height="14" rx="2" stroke-opacity="0.32" stroke-width="0.75" fill="none"/>
+                <line x1="-6" y1="-34" x2="6" y2="-34" stroke-opacity="0.14" stroke-width="0.5"/>
+                <line x1="6" y1="-28" x2="6" y2="-16" stroke-opacity="0.14" stroke-width="0.5"/>
+                <line x1="0" y1="-40" x2="0" y2="-54" stroke-opacity="0.28" stroke-width="0.75"/>
+                <path d="M -5 -54 Q 0 -58 5 -54" stroke-opacity="0.26" stroke-width="0.7" fill="none"/>
+                <circle cx="0" cy="-54" r="1.6" fill="#d4e04a"/>
+              </g>
+
+              <!-- Rover on crater floor -->
+              <use href="#problem-rover" x="260" y="165"/>
+            </svg>
+            <div class="problem-legend-divider" aria-hidden="true"></div>
+            <div class="problem-legend-items mono">
+              <span class="problem-legend-item">
+                <span class="problem-legend-icon" aria-hidden="true">
+                  <svg viewBox="0 0 22 14" fill="none"><line x1="6" y1="10" x2="3" y2="13" stroke="#f5f5f7" stroke-opacity="0.24" stroke-width="0.65"/><line x1="16" y1="10" x2="19" y2="13" stroke="#f5f5f7" stroke-opacity="0.24" stroke-width="0.65"/><path d="M5 10 L17 10 L18 7 L4 7 Z" stroke="#f5f5f7" stroke-opacity="0.28" stroke-width="0.65" fill="none"/><rect x="8.5" y="3" width="5" height="4" rx="0.8" stroke="#f5f5f7" stroke-opacity="0.28" stroke-width="0.65"/><line x1="11" y1="3" x2="11" y2="1" stroke="#f5f5f7" stroke-opacity="0.26" stroke-width="0.6"/><circle cx="11" cy="1" r="0.9" fill="#d4e04a"/></svg>
+                </span>
+                Base station
+              </span>
+              <span class="problem-legend-item">
+                <span class="problem-legend-icon" aria-hidden="true">
+                  <svg viewBox="0 0 22 14" fill="none"><rect x="2" y="5" width="18" height="6" rx="1.5" stroke="#f5f5f7" stroke-opacity="0.28" stroke-width="0.7"/><circle cx="6" cy="12" r="1.8" stroke="#f5f5f7" stroke-opacity="0.2" stroke-width="0.6"/><circle cx="16" cy="12" r="1.8" stroke="#f5f5f7" stroke-opacity="0.2" stroke-width="0.6"/><line x1="11" y1="5" x2="11" y2="2" stroke="#f5f5f7" stroke-opacity="0.26" stroke-width="0.55"/><circle cx="11" cy="2" r="0.85" fill="#d4e04a"/></svg>
+                </span>
+                Rover
+              </span>
+              <span class="problem-legend-item">
+                <span class="problem-legend-icon" aria-hidden="true">
+                  <svg viewBox="0 0 22 14" fill="none"><circle cx="8" cy="7" r="2" fill="#d4e04a" fill-opacity="0.55"/><path d="M13 6 L15 4 L17 6 L15 8 Z" fill="#d4e04a" fill-opacity="0.5"/></svg>
+                </span>
+                Resources
+              </span>
+              <span class="problem-legend-item">
+                <span class="problem-legend-icon" aria-hidden="true">
+                  <svg viewBox="0 0 22 14" fill="none"><line x1="2" y1="7" x2="20" y2="7" stroke="#d4e04a" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 3"/></svg>
+                </span>
+                Blocked link
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="capabilities section-divider" id="impact">
+      <div class="capabilities-head">
+        <div class="mono section-eyebrow">DUAL-USE: SPACE &amp; EARTH</div>
+        <h2>Dual-use autonomy is becoming a <span class="accent">multi-billion-dollar market.</span></h2>
+        <div class="capabilities-lead deck-copy">
+          <p>This is a dual-use opportunity.</p>
+        </div>
+      </div>
+
+      <div class="use-case-group">
+        <div class="mono section-eyebrow">SPACE</div>
+        <div class="cap-grid">
+          <article class="cap-cell surface-cell">
+            <div class="cap-visual">
+              <svg width="140" height="100" viewBox="0 0 140 100" fill="none" aria-hidden="true">
+                <g stroke="#f5f5f7" stroke-opacity="0.14" stroke-width="0.5" fill="none">
+                  <path d="M 0 30 Q 35 22, 70 30 T 140 30"/>
+                  <path d="M 0 50 Q 35 42, 70 50 T 140 50"/>
+                  <path d="M 0 70 Q 35 62, 70 70 T 140 70"/>
+                </g>
+                <g fill="#d4e04a">
+                  <circle cx="32" cy="38" r="2"/>
+                  <circle cx="90" cy="56" r="2"/>
+                  <circle cx="118" cy="72" r="2"/>
+                </g>
+                <g stroke="#d4e04a" stroke-opacity="0.35" stroke-width="0.4" stroke-dasharray="1 2">
+                  <line x1="32" y1="38" x2="90" y2="56"/>
+                  <line x1="90" y1="56" x2="118" y2="72"/>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <h3>Satellite constellations</h3>
+              <p>Satellite constellations are growing massively, and it is impossible to operate each satellite individually.</p>
+            </div>
+          </article>
+
+          <article class="cap-cell surface-cell">
+            <div class="cap-visual">
+              <svg width="140" height="100" viewBox="0 0 140 100" fill="none" aria-hidden="true">
+                <ellipse cx="70" cy="50" rx="60" ry="22" stroke="#f5f5f7" stroke-opacity="0.16" stroke-width="0.5"/>
+                <ellipse cx="70" cy="50" rx="60" ry="22" stroke="#d4e04a" stroke-width="0.5" stroke-dasharray="1 3" opacity="0.5" transform="rotate(-18 70 50)"/>
+                <circle cx="70" cy="50" r="9" fill="#14172a" stroke="#f5f5f7" stroke-opacity="0.2" stroke-width="0.4"/>
+                <circle cx="130" cy="50" r="2" fill="#d4e04a"/>
+                <circle cx="20" cy="38" r="1.2" fill="#f5f5f7" opacity="0.7"/>
+                <circle cx="115" cy="68" r="1.2" fill="#f5f5f7" opacity="0.6"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Lunar Moon Base</h3>
+              <p>On the Moon, NASA has launched its ~$30B program to build the future lunar Moon Base. Rovers lose connectivity when they enter craters — where the resources are.</p>
+            </div>
+          </article>
+
+          <article class="cap-cell surface-cell">
+            <div class="cap-visual">
+              <svg width="140" height="100" viewBox="0 0 140 100" fill="none" aria-hidden="true">
+                <circle cx="70" cy="50" r="28" stroke="#f5f5f7" stroke-opacity="0.14" stroke-width="0.5"/>
+                <circle cx="70" cy="50" r="18" stroke="#d4e04a" stroke-opacity="0.35" stroke-width="0.5" stroke-dasharray="2 3"/>
+                <circle cx="70" cy="50" r="4" fill="#d4e04a"/>
+                <path d="M70 22 V10 M70 90 V78 M42 50 H30 M98 50 H110" stroke="#f5f5f7" stroke-opacity="0.12" stroke-width="0.5"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Mars &amp; deep space</h3>
+              <p>On Mars, there is a ~40-minute round-trip delay on average for every communication with martian assets, due to the huge distances — and delays are even worse on other deep-space missions.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="use-case-group">
+        <div class="mono section-eyebrow">EARTH</div>
+        <div class="cap-grid">
+          <article class="cap-cell surface-cell">
+            <div class="cap-visual">
+              <svg width="140" height="100" viewBox="0 0 140 100" fill="none" aria-hidden="true">
+                <g stroke="#f5f5f7" stroke-opacity="0.12" stroke-width="0.5">
+                  <line x1="20" y1="20" x2="120" y2="80"/>
+                  <line x1="120" y1="20" x2="20" y2="80"/>
+                </g>
+                <circle cx="70" cy="50" r="22" stroke="#d4e04a" stroke-opacity="0.4" stroke-width="0.6" fill="none"/>
+                <circle cx="70" cy="50" r="3" fill="#d4e04a"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Battlefield jamming</h3>
+              <p>On Earth, communications may be denied on the battlefield by an opponent through jamming techniques, and assets need to operate independently.</p>
+            </div>
+          </article>
+
+          <article class="cap-cell surface-cell">
+            <div class="cap-visual">
+              <svg width="140" height="100" viewBox="0 0 140 100" fill="none" aria-hidden="true">
+                <path d="M 0 60 Q 35 40, 70 58 T 140 42" stroke="#f5f5f7" stroke-opacity="0.14" stroke-width="0.5" stroke-dasharray="2 3" fill="none"/>
+                <path d="M 20 60 C 40 60, 50 40, 70 50 S 100 70, 120 50" stroke="#d4e04a" stroke-opacity="0.45" stroke-width="0.6" fill="none"/>
+                <circle cx="20" cy="60" r="2" fill="#d4e04a"/>
+                <circle cx="120" cy="50" r="2" fill="#d4e04a"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Ukraine — fiber-tethered drones</h3>
+              <p>In the Ukrainian war, drones were even deployed with kilometer-long fiber cables to ensure communications.</p>
+            </div>
+          </article>
+
+          <article class="cap-cell surface-cell">
+            <div class="cap-visual">
+              <svg width="140" height="100" viewBox="0 0 140 100" fill="none" aria-hidden="true">
+                <path d="M 0 80 L 20 62 L 38 72 L 56 52 L 78 66 L 96 48 L 118 60 L 140 44" stroke="#f5f5f7" stroke-opacity="0.16" stroke-width="0.5" fill="none"/>
+                <g fill="#d4e04a">
+                  <circle cx="20" cy="62" r="2"/>
+                  <circle cx="56" cy="52" r="2"/>
+                  <circle cx="96" cy="48" r="2"/>
+                </g>
+                <line x1="0" y1="92" x2="140" y2="92" stroke="#f5f5f7" stroke-opacity="0.22" stroke-width="0.5"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Disaster response — Valencia flooding</h3>
+              <p>In disaster scenarios, ground communications infrastructure may be damaged — as in the flooding in Valencia, Spain, where tens of people died in part due to the late response of local authorities.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="market-stats">
+        <div class="market-stat surface-cell">
+          <div class="mono market-stat-label">SPACE ECONOMY</div>
+          <div class="market-stat-value">$630B <span class="accent">→</span> $1.8T</div>
+          <div class="market-stat-desc">by 2035</div>
+          <div class="market-stat-source"><a class="source-link" href="https://www.mckinsey.com/industries/aerospace-and-defense/our-insights/space-the-1-point-8-trillion-dollar-opportunity-for-global-economic-growth" target="_blank" rel="noopener noreferrer">McKinsey &amp; World Economic Forum (2024)</a></div>
+        </div>
+        <div class="market-stat surface-cell">
+          <div class="mono market-stat-label">MILITARY ROBOTS</div>
+          <div class="market-stat-value">$18.2B <span class="accent">→</span> $26.5B</div>
+          <div class="market-stat-desc">by 2029</div>
+          <div class="market-stat-source"><a class="source-link" href="https://www.marketsandmarkets.com/Market-Reports/military-robots-market-245516013.html" target="_blank" rel="noopener noreferrer">MarketsandMarkets (2024–2029)</a></div>
+        </div>
+        <div class="market-stat surface-cell">
+          <div class="mono market-stat-label">MOBILE ROBOTS</div>
+          <div class="market-stat-value">~$5B <span class="accent">→</span> $14B</div>
+          <div class="market-stat-desc">by 2030</div>
+          <div class="market-stat-source"><a class="source-link" href="https://interactanalysis.com/mobile-robots-market-outpaces-fixed-automation/" target="_blank" rel="noopener noreferrer">Interact Analysis (2024–2030)</a></div>
+        </div>
+      </div>
+
+      <p class="market-footnote deck-copy">We do not need to capture the whole market. We sell to teams operating robotic assets where failure is expensive and connectivity is unreliable.</p>
+
+      <div class="why-now">
+        <div class="mono section-eyebrow">WHY NOW</div>
+        <div class="why-now-grid">
+          <article class="why-now-item surface-cell">
+            <h3>NASA Moon Base program</h3>
+            <p>NASA has launched its ~$30B program to build the future lunar Moon Base — a dense multi-asset environment where rovers lose connectivity inside craters, where the resources are.</p>
+            <a class="source-link" href="https://www.nasa.gov/wp-content/uploads/2026/03/2-building-the-moon-base.pdf?emrc=69c53c728f63e&utm_source" target="_blank" rel="noopener noreferrer">NASA · Building the Moon Base (2026)</a>
+          </article>
+          <article class="why-now-item surface-cell">
+            <h3>Constellation scale</h3>
+            <p>LEO fleets are growing faster than operator capacity. Autonomy must scale with the fleet, not with headcount on the ground.</p>
+          </article>
+          <article class="why-now-item surface-cell">
+            <h3>Denied battlefield comms</h3>
+            <p>Jamming and contested links push robotic teams toward edge coordination — when fiber cables and centralized control are no longer viable.</p>
+          </article>
+          <article class="why-now-item surface-cell">
+            <h3>Infrastructure failure</h3>
+            <p>Disasters that take down ground networks leave response windows narrow — local robotic coordination becomes mission-critical.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="product section-divider" id="product">
+      <div class="product-grid">
+        <div class="product-copy">
+          <div class="mono section-eyebrow">PRODUCT</div>
+          <h2><span class="headline-prefix">Product:</span> <span class="accent">MeshMind Core</span></h2>
+          <p class="product-tagline">A deployable AI edge module for autonomous teams operating beyond reliable connectivity.</p>
+          <div class="deck-copy">
+            <p>Our product is MeshMind Core: a deployable AI edge module for autonomous teams operating beyond reliable connectivity. Each module combines embedded hardware, task-specific and general purpose AI, autonomy software, and robust, mission-aware 6G communications. It runs onboard a rover, drone, vehicle, or robotic platform. It enables edge intelligence, mission memory, multi-agent coordination and governance, and operation through local perception under denied communications.</p>
+          </div>
+        </div>
+
+        <div class="product-detail">
+          <div class="product-row">
+            <div class="mono product-label">EMBEDDED HARDWARE</div>
+            <div>
+              <h3>Rugged onboard compute module</h3>
+              <p>Deployed on rovers, drones, and robotic platforms.</p>
+            </div>
+          </div>
+          <div class="product-row">
+            <div class="mono product-label">AI &amp; AUTONOMY</div>
+            <div>
+              <h3>Edge intelligence &amp; mission memory</h3>
+              <p>Local reasoning, mission memory, multi-agent coordination, and task adaptation.</p>
+            </div>
+          </div>
+          <div class="product-row">
+            <div class="mono product-label">6G / MISSION COMMS</div>
+            <div>
+              <h3>Mission-aware communications</h3>
+              <p>Delay-tolerant routing, relay behavior, and operation under denied connectivity.</p>
+            </div>
+          </div>
+          <div class="product-row">
+            <div class="mono product-label">SYSTEM INTEGRATION</div>
+            <div>
+              <h3>Plugs into existing stacks</h3>
+              <p>Interfaces with existing autonomy stacks, sensors, radios, and mission-control.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-diagram surface-cell" aria-label="MeshMind Core deployable module diagram for rovers and drones">
+        <svg viewBox="0 0 960 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+          <title>MeshMind Core module integrated into a lunar rover and a drone</title>
+          <defs>
+            <linearGradient id="mm-core" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#14172a"/>
+              <stop offset="100%" stop-color="#0a0c14"/>
+            </linearGradient>
+          </defs>
+          <rect width="960" height="420" fill="transparent"/>
+          <text x="48" y="34" fill="#6e6e73" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="3">DEPLOYABLE EDGE MODULE · ROVER OR DRONE</text>
+
+          <!-- Rover -->
+          <g transform="translate(48 72)">
+            <text x="0" y="0" fill="#a1a1a6" font-family="Inter, sans-serif" font-size="13">Lunar rover platform</text>
+            <rect x="0" y="18" width="360" height="118" rx="18" stroke="#f5f5f7" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M40 118 L70 86 H290 L320 118" stroke="#f5f5f7" stroke-opacity="0.18" stroke-width="1" fill="none"/>
+            <circle cx="78" cy="118" r="16" stroke="#f5f5f7" stroke-opacity="0.16" stroke-width="1"/>
+            <circle cx="282" cy="118" r="16" stroke="#f5f5f7" stroke-opacity="0.16" stroke-width="1"/>
+            <rect x="118" y="44" width="124" height="54" rx="10" fill="url(#mm-core)" stroke="#d4e04a" stroke-width="1.2"/>
+            <text x="180" y="66" text-anchor="middle" fill="#d4e04a" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">MESHMIND CORE</text>
+            <text x="180" y="84" text-anchor="middle" fill="#f5f5f7" font-family="Inter, sans-serif" font-size="11">HW · AI · COMMS</text>
+            <line x1="60" y1="72" x2="118" y2="72" stroke="#d4e04a" stroke-opacity="0.35" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <text x="52" y="68" fill="#6e6e73" font-size="10" font-family="Inter, sans-serif">Sensors</text>
+            <line x1="242" y1="72" x2="300" y2="72" stroke="#d4e04a" stroke-opacity="0.35" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <text x="304" y="68" fill="#6e6e73" font-size="10" font-family="Inter, sans-serif">Radio</text>
+          </g>
+
+          <!-- Drone -->
+          <g transform="translate(520 72)">
+            <text x="0" y="0" fill="#a1a1a6" font-family="Inter, sans-serif" font-size="13">Drone platform</text>
+            <line x1="180" y1="92" x2="60" y2="42" stroke="#f5f5f7" stroke-opacity="0.16" stroke-width="1"/>
+            <line x1="180" y1="92" x2="300" y2="42" stroke="#f5f5f7" stroke-opacity="0.16" stroke-width="1"/>
+            <line x1="180" y1="92" x2="60" y2="142" stroke="#f5f5f7" stroke-opacity="0.16" stroke-width="1"/>
+            <line x1="180" y1="92" x2="300" y2="142" stroke="#f5f5f7" stroke-opacity="0.16" stroke-width="1"/>
+            <circle cx="60" cy="42" r="10" stroke="#f5f5f7" stroke-opacity="0.18" stroke-width="1"/>
+            <circle cx="300" cy="42" r="10" stroke="#f5f5f7" stroke-opacity="0.18" stroke-width="1"/>
+            <circle cx="60" cy="142" r="10" stroke="#f5f5f7" stroke-opacity="0.18" stroke-width="1"/>
+            <circle cx="300" cy="142" r="10" stroke="#f5f5f7" stroke-opacity="0.18" stroke-width="1"/>
+            <ellipse cx="180" cy="92" rx="54" ry="18" stroke="#f5f5f7" stroke-opacity="0.14" stroke-width="1"/>
+            <rect x="132" y="74" width="96" height="36" rx="8" fill="url(#mm-core)" stroke="#d4e04a" stroke-width="1.2"/>
+            <text x="180" y="92" text-anchor="middle" fill="#d4e04a" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.2">MESHMIND CORE</text>
+            <text x="180" y="104" text-anchor="middle" fill="#f5f5f7" font-family="Inter, sans-serif" font-size="9">Edge module</text>
+          </g>
+
+          <!-- Module detail -->
+          <g transform="translate(48 248)">
+            <rect x="0" y="0" width="864" height="132" rx="16" stroke="#f5f5f7" stroke-opacity="0.12" stroke-width="1" fill="rgba(10,12,20,0.55)"/>
+            <text x="24" y="28" fill="#d4e04a" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">SAME MODULE · BUILT INTO EXISTING STACKS</text>
+            <rect x="24" y="44" width="190" height="64" rx="10" stroke="#f5f5f7" stroke-opacity="0.14" stroke-width="0.8"/>
+            <text x="119" y="68" text-anchor="middle" fill="#f5f5f7" font-size="12" font-family="Inter, sans-serif">Embedded hardware</text>
+            <text x="119" y="88" text-anchor="middle" fill="#6e6e73" font-size="10" font-family="Inter, sans-serif">Rugged onboard compute</text>
+            <rect x="240" y="44" width="190" height="64" rx="10" stroke="#f5f5f7" stroke-opacity="0.14" stroke-width="0.8"/>
+            <text x="335" y="68" text-anchor="middle" fill="#f5f5f7" font-size="12" font-family="Inter, sans-serif">AI &amp; autonomy</text>
+            <text x="335" y="88" text-anchor="middle" fill="#6e6e73" font-size="10" font-family="Inter, sans-serif">Mission memory · multi-agent</text>
+            <rect x="456" y="44" width="190" height="64" rx="10" stroke="#f5f5f7" stroke-opacity="0.14" stroke-width="0.8"/>
+            <text x="551" y="68" text-anchor="middle" fill="#f5f5f7" font-size="12" font-family="Inter, sans-serif">6G / mission comms</text>
+            <text x="551" y="88" text-anchor="middle" fill="#6e6e73" font-size="10" font-family="Inter, sans-serif">Delay-tolerant · denied ops</text>
+            <rect x="672" y="44" width="168" height="64" rx="10" stroke="#d4e04a" stroke-opacity="0.35" stroke-width="0.8"/>
+            <text x="756" y="68" text-anchor="middle" fill="#f5f5f7" font-size="12" font-family="Inter, sans-serif">Integration</text>
+            <text x="756" y="88" text-anchor="middle" fill="#6e6e73" font-size="10" font-family="Inter, sans-serif">Autonomy · sensors · GCS</text>
+            <path d="M214 108 H240 V118 H456" stroke="#d4e04a" stroke-opacity="0.28" stroke-width="0.8" fill="none"/>
+            <path d="M430 108 H456 V118 H672" stroke="#d4e04a" stroke-opacity="0.28" stroke-width="0.8" fill="none"/>
+            <path d="M646 108 H672 V118 H840" stroke="#d4e04a" stroke-opacity="0.28" stroke-width="0.8" fill="none"/>
+          </g>
+        </svg>
+        <p class="diagram-caption mono">MESHMIND CORE · PLUG-IN MODULE FOR ROVERS, DRONES, AND ROBOTIC PLATFORMS</p>
+      </div>
+      <p class="product-footnote">We are not just building software. We are building the edge intelligence and communications module that allows robotic teams to keep operating when continuous connectivity is unavailable.</p>
+    </section>
+
+    <section class="immersive" id="innovation">
+      <svg class="immersive-bg" viewBox="0 0 1440 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="i-core" cx="50%" cy="50%" r="42%">
+            <stop offset="0%" stop-color="#1c2036" stop-opacity="0.95"/>
+            <stop offset="35%" stop-color="#0e1220" stop-opacity="0.85"/>
+            <stop offset="70%" stop-color="#05070e" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="i-halo" cx="50%" cy="50%" r="20%">
+            <stop offset="0%" stop-color="#d4e04a" stop-opacity="0.18"/>
+            <stop offset="60%" stop-color="#8a9530" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#d4e04a" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="i-edge" cx="50%" cy="50%" r="60%">
+            <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.9"/>
+          </radialGradient>
+          <filter id="i-grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="6"/>
+            <feColorMatrix values="0 0 0 0 0.82 0 0 0 0 0.88 0 0 0 0 0.29 0 0 0 0.05 0"/>
+            <feComposite in2="SourceGraphic" operator="in"/>
+          </filter>
+        </defs>
+        <rect width="1440" height="780" fill="#000000"/>
+        <rect width="1440" height="780" fill="url(#i-core)"/>
+        <rect width="1440" height="780" fill="url(#i-halo)"/>
+        <g fill="none" stroke="#d4e04a" opacity="0.14">
+          <circle cx="720" cy="390" r="80" stroke-width="0.4"/>
+          <circle cx="720" cy="390" r="160" stroke-width="0.4"/>
+          <circle cx="720" cy="390" r="240" stroke-width="0.4" opacity="0.6"/>
+          <circle cx="720" cy="390" r="340" stroke-width="0.4" opacity="0.35"/>
+          <circle cx="720" cy="390" r="460" stroke-width="0.4" opacity="0.2"/>
+        </g>
+        <g fill="#d4e04a">
+          <circle cx="720" cy="310" r="1.8" opacity="0.9"/>
+          <circle cx="800" cy="470" r="1.8" opacity="0.9"/>
+          <circle cx="560" cy="390" r="1.8" opacity="0.8"/>
+          <circle cx="960" cy="390" r="1.8" opacity="0.6"/>
+          <circle cx="480" cy="260" r="1.5" opacity="0.5"/>
+          <circle cx="960" cy="560" r="1.5" opacity="0.5"/>
+          <circle cx="380" cy="390" r="1.2" opacity="0.4"/>
+        </g>
+        <g fill="#f5f5f7" opacity="0.6">
+          <circle cx="120" cy="90" r="0.6"/>
+          <circle cx="280" cy="160" r="0.8"/>
+          <circle cx="1320" cy="120" r="0.7"/>
+          <circle cx="1180" cy="240" r="0.5"/>
+          <circle cx="100" cy="640" r="0.6"/>
+          <circle cx="1360" cy="680" r="0.7"/>
+          <circle cx="200" cy="500" r="0.5"/>
+          <circle cx="1280" cy="540" r="0.6"/>
+        </g>
+        <rect width="1440" height="780" fill="url(#i-edge)"/>
+        <rect width="1440" height="780" fill="url(#i-grain)" opacity="0.45"/>
+      </svg>
+
+      <div class="immersive-inner">
+        <div class="mono section-eyebrow">TEAM</div>
+        <h2><span class="headline-prefix">Team:</span> We have the know-how for <span class="accent">this intersection.</span></h2>
+        <p>The reason this is hard is that it sits at the intersection of three fields: communications, robotics, and AI autonomy. Our team specifically has the know-how for this, and that is our unfair advantage.</p>
+      </div>
+
+      <div class="immersive-coords mono">SPACE COMMS · SPACE ROBOTICS · AI AUTONOMY</div>
+      <div class="immersive-mark mono">ESA SATNEX · NASA CADRE · ASTROBEE ISS</div>
+    </section>
+
+    <section class="team-detail section-divider">
+      <div class="team-profile">
+        <h3>Federico Lozano-Cuadra</h3>
+        <p>Ph.D. developed across the University of Málaga, NASA Jet Propulsion Laboratory, and Johns Hopkins University.</p>
+        <div class="founder-links">
+          <a href="https://fedeloz.github.io/" target="_blank" rel="noopener noreferrer">Website</a>
+          <a href="https://www.linkedin.com/in/federico-lozano-cuadra/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=6PZm2aYAAAAJ&amp;hl=es&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        </div>
+      </div>
+
+      <div class="collab-logos">
+        <span class="mono collab-logos-label">Ph.D. RESEARCH &amp; COLLABORATIONS</span>
+        <div class="collab-logos-grid">
+          <div class="institution-badge surface-cell">
+            <span class="institution-mark">ESA</span>
+            <span class="institution-name">European Space Agency · SatNEx</span>
+          </div>
+          <div class="institution-badge surface-cell">
+            <span class="institution-mark">NASA JPL</span>
+            <span class="institution-name">Jet Propulsion Laboratory · CADRE</span>
+          </div>
+          <div class="institution-badge surface-cell">
+            <span class="institution-mark">UMA</span>
+            <span class="institution-name">University of Málaga</span>
+          </div>
+          <div class="institution-badge surface-cell">
+            <span class="institution-mark">JHU</span>
+            <span class="institution-name">Johns Hopkins University</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-pillars">
+        <div class="team-pillar surface-cell">
+          <h4 class="mono">SPACE COMMS</h4>
+          <ul>
+            <li>ESA SatNEx V — Mesh Satellite Communications</li>
+            <li>6G / Non-Terrestrial Networks</li>
+            <li>LEO satellite constellations</li>
+            <li>Semantic / goal-oriented communications</li>
+          </ul>
+        </div>
+        <div class="team-pillar surface-cell">
+          <h4 class="mono">SPACE ROBOTICS</h4>
+          <ul>
+            <li>NASA CADRE — cooperative lunar rover autonomy</li>
+            <li>CADRE multi-robot exploration and mapping</li>
+            <li>MoonDB — distributed database for multi-robot coordination</li>
+          </ul>
+        </div>
+        <div class="team-pillar surface-cell">
+          <h4 class="mono">AI AUTONOMY</h4>
+          <ul>
+            <li>Foundation Models</li>
+            <li>Multi-agent Reinforcement Learning</li>
+            <li>Graph Attention Networks</li>
+            <li>Learning-based trajectory optimization / Astrobee ISS</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="team-detail-copy deck-copy">
+        <p>We have worked across European Space Agency (ESA) Satellite Network of Experts (SatNEx) mesh satellite communications, 6G non-terrestrial networks, LEO constellations, NASA CADRE: a real lunar mission with cooperative lunar rover autonomy and multi-robot exploration, foundation models, multi-agent reinforcement learning, graph attention networks, and learning-based trajectory optimization with the Astrobee, the free flyer at the International Space Station (ISS). Most teams understand one layer: robotics, AI, or communications. MeshMinds combines all three. That combination is rare, and it is exactly what this market needs.</p>
+      </div>
+    </section>
+
+    <section class="demo section-divider" id="demo">
+      <div class="demo-intro">
+        <div class="mono section-eyebrow">BUSINESS MODEL &amp; PRE-SEED</div>
+        <h2>Business model <span class="accent">&amp; pre-seed stage</span></h2>
+        <div class="deck-copy">
+          <p>Our business model starts with paid pilots, then scales through deployable modules and fleet support. First, we integrate MeshMind Core into degraded-comms robotic teams. Then we sell hardware-plus-software edge units per rover, drone, vehicle, or robotic asset. Finally, we generate recurring revenue through software updates, mission-specific AI models, and integration support. We are pre-seed. Founder available full-time in 3 to 5 months. We are looking for strategic pre-seed investors and pilot customers to build the MVP, integrate the first hardware prototypes, and secure 1–2 paid pilots.</p>
+        </div>
+      </div>
+
+      <div class="product-proof">
+        <article class="proof-item surface-cell">
+          <div class="mono product-label">PAID PILOTS</div>
+          <h3>Integrate into degraded-comms teams</h3>
+          <p>Integrate MeshMind Core into degraded-comms robotic teams.</p>
+        </article>
+        <article class="proof-item surface-cell">
+          <div class="mono product-label">DEPLOYABLE MODULES</div>
+          <h3>Hardware + software per asset</h3>
+          <p>Hardware + software edge units sold per rover, drone, or robotic asset.</p>
+        </article>
+        <article class="proof-item surface-cell">
+          <div class="mono product-label">FLEET SUPPORT</div>
+          <h3>Recurring mission software</h3>
+          <p>Recurring software, updates, mission-specific AI models, and integration support.</p>
+        </article>
+        <article class="proof-item surface-cell">
+          <div class="mono product-label">INITIAL WEDGE</div>
+          <h3>Defense, space, high-risk robotics</h3>
+          <p>Defense, space, and high-risk robotics where connectivity is unreliable.</p>
+        </article>
+      </div>
+
+      <div class="demo-grid" id="contact">
+        <div class="demo-copy">
+          <div class="mono section-eyebrow">CONTACT</div>
+          <h2>Strategic pre-seed investors and pilot customers.</h2>
+          <p>Share your robotics platform, operating environment, or investment interest.</p>
+          <p class="contact-ask">Raising a strategic pre-seed to build the MVP, integrate first hardware prototypes, and close 1–2 paid pilots in defense and space robotics. Founder available full-time in 3–5 months.</p>
+        </div>
+
+        <form class="demo-form" action="https://formsubmit.co/federico.lozano-cuadra@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New Mesh Minds contact request">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display: none;">
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="mono" for="demo-name">Name</label>
+              <input id="demo-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label class="mono" for="demo-email">Email</label>
+              <input id="demo-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label class="mono" for="demo-organization">Organization</label>
+              <input id="demo-organization" name="organization" type="text" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label class="mono" for="demo-interest">I am reaching out as</label>
+              <select id="demo-interest" name="interest" required>
+                <option value="">Select one</option>
+                <option value="Pre-seed investor">Pre-seed investor</option>
+                <option value="Paid pilot partner">Paid pilot partner</option>
+                <option value="Investor and pilot partner">Investor and pilot partner</option>
+                <option value="Strategic partner">Strategic partner</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="mono" for="demo-scope">Check size or pilot scope</label>
+              <input id="demo-scope" name="scope" type="text" placeholder="e.g. $250k–$500k or lunar rover fleet pilot">
+            </div>
+            <div class="field-wide">
+              <label class="mono" for="demo-message">Message</label>
+              <textarea id="demo-message" name="message" placeholder="Tell us about your robotic team, mission environment, timeline, or investment criteria." required></textarea>
+            </div>
+          </div>
+
+          <button class="btn-primary" type="submit">Get in touch</button>
+          <p class="form-note">We respond within 2 business days.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="cta-final">
+      <h2>Autonomous fleets are coming. <span class="muted">Reliable connectivity will not.</span> MeshMinds is building the operating layer for autonomous teams <span class="accent">beyond connectivity.</span></h2>
+      <div class="cta-row-center">
+        <a class="btn-primary" href="#contact">Pilot or invest</a>
+        <a class="btn-ghost-outline" href="#product">View MeshMind Core</a>
+        <a class="btn-ghost-outline" href="#top">Back to top</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Mesh Minds home">
+          <img class="brand-logo" src="assets/mesh-minds-logo-dark-web.svg" alt="Mesh Minds">
+        </a>
+        <p>Mission intelligence for autonomous teams operating in communications-limited environments — on Earth and beyond.</p>
+      </div>
+      <div>
+        <div class="mono footer-col-head">FOUNDER</div>
+        <div class="footer-external-links">
+          <a href="https://fedeloz.github.io/" target="_blank" rel="noopener noreferrer">Federico Lozano · Website</a>
+          <a href="https://www.linkedin.com/in/federico-lozano-cuadra/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=6PZm2aYAAAAJ&amp;hl=es&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        </div>
+      </div>
+      <div>
+        <div class="mono footer-col-head">SECTIONS</div>
+        <div class="footer-col-links">
+          <a href="#impact">Market</a>
+          <a href="#product">Product</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom mono">
+      <span>&copy; 2026 MESH MINDS</span>
+      <span class="swarm-live"><span class="dot"></span>PRE-SEED · DUAL-USE AUTONOMY</span>
+    </div>
+  </footer>
+</div>
+<script type="module">
+  import * as THREE from "./assets/three.module.min.js";
+
+  const canvas = document.getElementById("moonScene");
+  const hero = document.querySelector(".hero");
+
+  if (canvas && hero && window.WebGLRenderingContext) {
+    try {
+      initMoonScene();
+    } catch (error) {
+      console.warn("Interactive moon scene unavailable.", error);
+    }
+  }
+
+  function initMoonScene() {
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: "high-performance"
+    });
+
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setClearColor(0x000000, 0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+    camera.position.set(0, 0, 5.5);
+
+    const moonGroup = new THREE.Group();
+    const orbitGroup = new THREE.Group();
+    const swarmGroup = new THREE.Group();
+    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const clock = new THREE.Clock();
+    scene.add(moonGroup);
+    moonGroup.add(orbitGroup, swarmGroup);
+
+    const manager = new THREE.LoadingManager(() => {
+      hero.classList.add("moon-ready");
+      if (reduceMotion) {
+        renderer.render(scene, camera);
+      }
+    });
+    const textureLoader = new THREE.TextureLoader(manager);
+    const moonColor = textureLoader.load("./assets/lroc-moon-color-2k.jpg");
+    const moonElevation = textureLoader.load("./assets/lroc-moon-elevation-1k.jpg");
+
+    [moonColor, moonElevation].forEach((texture) => {
+      texture.wrapS = THREE.RepeatWrapping;
+      texture.wrapT = THREE.ClampToEdgeWrapping;
+      texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    });
+
+    // LRO color mosaic plus LOLA elevation for moon surface rendering.
+    moonColor.colorSpace = THREE.SRGBColorSpace;
+
+    const moon = new THREE.Mesh(
+      new THREE.SphereGeometry(1.55, 256, 256),
+      new THREE.MeshStandardMaterial({
+        map: moonColor,
+        bumpMap: moonElevation,
+        bumpScale: 0.045,
+        displacementMap: moonElevation,
+        displacementScale: 0.018,
+        displacementBias: -0.007,
+        color: 0xf3f0e4,
+        roughness: 1,
+        metalness: 0
+      })
+    );
+    moon.rotation.set(0.1, -1.34, 0.02);
+    moonGroup.add(moon);
+
+    orbitGroup.add(
+      createOrbitLine(2.12, 0.62, 0.22),
+      createOrbitLine(2.38, 0.76, 0.13),
+      createOrbitLine(2.78, 0.9, 0.08)
+    );
+    orbitGroup.rotation.set(0.3, -0.15, -0.34);
+
+    const nodeGeometry = new THREE.SphereGeometry(0.025, 16, 8);
+    const nodeMaterial = new THREE.MeshBasicMaterial({ color: 0xd4e04a });
+    const nodeConfigs = [
+      { rx: 2.12, ry: 0.62, y: 0.08, speed: 0.6, phase: 0.2 },
+      { rx: 2.38, ry: 0.76, y: -0.1, speed: 0.43, phase: 2.6 },
+      { rx: 2.78, ry: 0.9, y: 0.14, speed: 0.32, phase: 4.4 },
+      { rx: 2.12, ry: 0.62, y: -0.12, speed: 0.54, phase: 5.7 }
+    ];
+    const nodes = nodeConfigs.map(() => {
+      const node = new THREE.Mesh(nodeGeometry, nodeMaterial);
+      swarmGroup.add(node);
+      return node;
+    });
+    swarmGroup.rotation.copy(orbitGroup.rotation);
+
+    const stars = createStarField();
+    scene.add(stars);
+
+    const ambient = new THREE.HemisphereLight(0xe9ebdc, 0x05070e, 0.34);
+    const key = new THREE.DirectionalLight(0xf7f4df, 3.8);
+    key.position.set(-3.2, 2.35, 4.6);
+    const rim = new THREE.PointLight(0xd4e04a, 0.9, 9);
+    rim.position.set(3.6, 1.1, 1.7);
+    scene.add(ambient, key, rim);
+
+    hero.addEventListener("pointermove", (event) => {
+      const rect = hero.getBoundingClientRect();
+      pointer.targetX = ((event.clientX - rect.left) / rect.width) - 0.5;
+      pointer.targetY = ((event.clientY - rect.top) / rect.height) - 0.5;
+    });
+
+    hero.addEventListener("pointerleave", () => {
+      pointer.targetX = 0;
+      pointer.targetY = 0;
+    });
+
+    function resize() {
+      const width = Math.max(1, hero.clientWidth);
+      const height = Math.max(1, hero.clientHeight);
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+
+      const compact = width < 720;
+      camera.fov = compact ? 43 : 36;
+      camera.position.z = compact ? 6.25 : 5.5;
+      moonGroup.scale.setScalar(compact ? 0.96 : 1.2);
+      moonGroup.position.set(compact ? 0.84 : 1.42, compact ? 0.72 : 0.04, 0);
+      camera.updateProjectionMatrix();
+    }
+
+    resize();
+    new ResizeObserver(resize).observe(hero);
+    window.addEventListener("resize", resize);
+
+    if (reduceMotion) {
+      return;
+    }
+
+    renderer.setAnimationLoop(() => {
+      const elapsed = clock.getElapsedTime();
+      pointer.x += (pointer.targetX - pointer.x) * 0.045;
+      pointer.y += (pointer.targetY - pointer.y) * 0.045;
+
+      moon.rotation.y = -1.34 + elapsed * 0.018 + pointer.x * 0.1;
+      moon.rotation.x = 0.1 + pointer.y * 0.06;
+      moonGroup.rotation.y += (pointer.x * 0.18 - moonGroup.rotation.y) * 0.055;
+      moonGroup.rotation.x += (-pointer.y * 0.12 - moonGroup.rotation.x) * 0.055;
+      orbitGroup.rotation.z = -0.34 + Math.sin(elapsed * 0.25) * 0.025;
+      orbitGroup.rotation.y = -0.15 + elapsed * 0.03;
+      swarmGroup.rotation.copy(orbitGroup.rotation);
+      stars.rotation.y = elapsed * 0.004;
+
+      nodes.forEach((node, index) => {
+        const cfg = nodeConfigs[index];
+        const t = elapsed * cfg.speed + cfg.phase;
+        node.position.set(
+          Math.cos(t) * cfg.rx,
+          cfg.y + Math.sin(t * 0.72) * 0.08,
+          Math.sin(t) * cfg.ry
+        );
+      });
+
+      renderer.render(scene, camera);
+    });
+  }
+
+  function createOrbitLine(rx, ry, opacity) {
+    const points = [];
+    for (let i = 0; i <= 180; i += 1) {
+      const angle = (i / 180) * Math.PI * 2;
+      points.push(new THREE.Vector3(Math.cos(angle) * rx, 0, Math.sin(angle) * ry));
+    }
+
+    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+    const material = new THREE.LineBasicMaterial({
+      color: 0xd4e04a,
+      transparent: true,
+      opacity,
+      depthWrite: false
+    });
+
+    return new THREE.Line(geometry, material);
+  }
+
+  function createStarField() {
+    const rng = mulberry32(9001);
+    const count = 440;
+    const positions = new Float32Array(count * 3);
+
+    for (let i = 0; i < count; i += 1) {
+      positions[i * 3] = (rng() - 0.5) * 18;
+      positions[i * 3 + 1] = (rng() - 0.5) * 10;
+      positions[i * 3 + 2] = -3 - rng() * 17;
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+
+    return new THREE.Points(
+      geometry,
+      new THREE.PointsMaterial({
+        color: 0xf5f5f7,
+        size: 0.014,
+        transparent: true,
+        opacity: 0.72,
+        sizeAttenuation: true,
+        depthWrite: false
+      })
+    );
+  }
+
+  function mulberry32(seed) {
+    return function random() {
+      let t = seed += 0x6D2B79F5;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+</script>
+</body>
+</html>
