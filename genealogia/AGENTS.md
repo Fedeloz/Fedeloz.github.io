@@ -1,0 +1,43 @@
+# Genealogía — agent handoff
+
+This subdirectory is the private family archive served at /genealogia/. Read this file before touching it. It is intentionally safe for a PUBLIC repository. The detailed research checkpoint is a separate private AGENTS.md supplied to the owner; request it from the owner or their authorized workspace before acting on specific identities. The encrypted archive itself is the canonical structured data and evidence.
+
+## Goals
+- Trace both family lines as far back as documentary evidence permits, focusing on weak paternal branches and earliest generations.
+- Improve occupations, births, marriages, deaths, places, migration and historical narratives. Preserve source links and original folio/record numbers.
+- Clearly differentiate documented facts, transcriptions, estimated dates, family testimony, probable links, hypotheses and unresolved homonyms. No speculative ancestry as fact.
+- Spanish interface; ancestors above descendants, years on vertical axis, spouses adjacent, siblings share a parental junction. Keep zoom/pan, people cards, photos, map/atlas, sources ranking, stories and filters.
+- Do not infer proof of nobility or royal descent from a surname or coat of arms. Historical claims must be tied to the actual subject.
+
+## Security / deployment
+- Public GitHub Pages repository: **never** commit plaintext genealogy, living-person data, portrait files that expose private relationships, passwords, credentials, decrypted HTML, GEDCOMs, or sensitive archival requests. No secrets in commit messages, logs, screenshots or URLs. A password-only UI hiding an unencrypted JS payload is NOT sufficient.
+- `genealogia/index.html` is the canonical encrypted wrapper. It uses a fresh random salt and nonce, PBKDF2-HMAC-SHA256 (600,000 iterations), AES-256-GCM and compressed gzip UTF-8 HTML. Preserve those settings and inspect the implementation for the exact envelope before editing. The owner can supply access securely. Never reset or weaken the password without authorization.
+- Decrypt only in a private authorized workspace. Do not pass unlocked data into public tools. Reencrypt before upload. Delete temporary plaintext when appropriate.
+- Fetch the latest branch and blob SHA before editing; avoid overwriting concurrent research. As of 2026-12-25 the last verified archive blob was `9fd43bfd4bdc208e12c3a8f1a83f2a6312f7a2c0` (historical snapshot, not a future write precondition).
+- Preserve all existing fields and source records. Inside the decrypted HTML, find the JSON constants `data` and `storyData`; inspect actual schema before changing. Existing fields include `profession`, `professionStatus`, `auditStatus`, and parent-confidence markers.
+- Validate JSON, unique IDs, parent and spouse referential integrity, reciprocal relationship fields, no ancestor cycles, unmatched dates, potential duplicate names, and layout bounds. Never auto-merge same names.
+- Check JavaScript syntax with Node, layout overlap and spouse adjacency; actually test the unlocked site with the owner's authorized access when possible. Verify encrypted payload round-trip and served build bytes after deploy; do not claim browser UI testing based solely on syntax/layout simulation.
+- Current compact geometry: W=200, H=134, DX=214, DY=6.0, M=65, TOP=54 (verify current source), with a chronological Y axis. Preserve deep links `?view=atlas`, `?view=sources`, `?view=stories`.
+
+## Research method
+1. Search parish baptism, marriage and death indexes first. Match parents, spouses, approximate age, locations and siblings, not just surnames.
+2. Use municipal censuses, Catastro de Ensenada, notarial documents, court records, diocesan archives and contemporary newspapers as independent evidence. A marriage/death location is not automatically a birthplace.
+3. Geneanet is an excellent lead but may contain copied errors. Separate independently supported records from multiple trees that copy the same source. Note precise source citation, URL, folio, date, and what it proves.
+4. For historical migration, use passenger licences, testaments, arrival lists and residence evidence separately. A voyage plan or a name match is not proof of departure or ancestry. If a family has a connection to an enslaver, describe the historical record accurately without unsupported interpretations.
+5. For hidalguía, distinguish a petition, judgment, official admission and later family tradition. The Solar de Tejada has historical evidence from 1460 but legendary medieval origins are not documented genealogical links. Verify a person's family branch, not merely a collective privilege.
+6. Never invent dates. If display positioning needs an estimate, mark it clearly and retain the actual date field as unknown. Do not manufacture birthplace from surname.
+7. Keep a log of unsuccessful searches, contradictions, exact unresolved identity pairs, and next best source. Do not keep rescraping the same documents. Respect site limits and public access controls; pursue alternative authorized sources or archive replies when needed.
+8. Update the private project checkpoint after significant findings. Contact archives only with the owner's approval for the specific communication; avoid duplicate requests and unnecessary personal data.
+
+## Key public research entry points
+- [PARES](https://pares.cultura.gob.es/): national archives and court files. On 25 Dec 2026 the search endpoint returned HTTP 429; respect rate limits, retry later.
+- [Íllora historical archive](https://historia.illora.com/): local historical publications, parish indexes, 16th-century notarial transcriptions, migration records.
+- [La Rioja Catastro de Ensenada](https://catastrodeensenada.larioja.org/archivo.html): municipal censal books, searchable by locality and document type. [Inventory](https://catastrodeensenada.larioja.org/pdf/cme-inventario02.pdf).
+- [Diocesan archive of La Rioja](https://patrimonio.iglesiaenlarioja.org/): parish book coverage.
+- [Municipal archive of Málaga](https://archivomunicipal.malaga.eu/): censuses and historical records.
+- [Historical press](https://prensahistorica.mcu.es/) and [BOE historical gazette](https://www.boe.es/buscar/gazeta.php).
+- [Solar de Tejada historical documents](https://www.solardetejada.es/privilegios-1460.html); [official BIC declaration](https://boe.es/diario_boe/txt.php?id=BOE-A-2016-6910).
+- [Academic genealogical project Sanchiz/Gayol/Soto](https://gw.geneanet.org/sanchiz); consult source citations and find originals.
+
+## Before concluding
+State exactly what is newly confirmed vs probable, what changed in the archive, and which remaining link has the best prospect. Do not claim a new generation without demonstrating the connecting relationship. Do not disclose private family data in public issue or PR bodies.
