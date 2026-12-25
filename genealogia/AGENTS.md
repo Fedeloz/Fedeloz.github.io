@@ -19,6 +19,14 @@ This subdirectory is the private family archive served at /genealogia/. Read thi
 - Check JavaScript syntax with Node, layout overlap and spouse adjacency; actually test the unlocked site with the owner's authorized access when possible. Verify encrypted payload round-trip and served build bytes after deploy; do not claim browser UI testing based solely on syntax/layout simulation.
 - Current compact geometry: W=200, H=134, DX=214, DY=6.0, M=65, TOP=54 (verify current source), with a chronological Y axis. Preserve deep links `?view=atlas`, `?view=sources`, `?view=stories`.
 
+## Coordination and repeatable checks
+- One scheduled writer handles research and incoming archive replies. Scheduled monitoring and reporting are read-only. Check the latest private log before a manual pass. Reconcile any overlapping work and never force-push.
+- Read the current main commit, tree and relevant blobs. Base the new tree on that exact tree, review the changed paths and update only if the expected branch head still matches. On a conflict, read the new state and reapply still-relevant changes. Use optimistic version checks for the private log too.
+- From the repository root, run `python3 genealogia/tests/check_public.py` with Python 3 and Node. Add `--browser` with Playwright, Chromium and cryptography installed. Supply `--chromium /path/to/chromium` for a system binary. This uses synthetic content offline and never needs the owner's password. Use `--live` after Pages deploys to compare all four URLs and the historical basemap with the current checkout.
+- For changes confined to the public screen, verify that the encrypted envelope and unlocking script remain byte-identical. Separately test the actual private tree when authorized access is available. The public checks cannot verify family relationships, identify every disclosure or prove a successful real unlock.
+- If private access is unavailable, preserve the payload and queue evidence privately with source, location within the record, interpretation, competing identities and the missing test. In the private log distinguish research completed from changes deployed. Keep personal contact details, message IDs and automation configuration out of this repository.
+- Keep the basemap attribution and license. A historical border snapshot is geographic context only. Avoid treating it as evidence of migration or nationality.
+
 ## Research method
 1. Search parish baptism, marriage and death indexes first. Match parents, spouses, approximate age, locations and siblings, not just surnames.
 2. Use municipal censuses, Catastro de Ensenada, notarial documents, court records, diocesan archives and contemporary newspapers as independent evidence. A marriage/death location is not automatically a birthplace.
