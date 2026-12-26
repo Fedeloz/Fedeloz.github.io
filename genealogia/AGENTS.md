@@ -38,6 +38,7 @@ This subdirectory is the private family archive served at /genealogia/. Read thi
 - Preserve earlier evidence when refining a date. Review evidenceCaution, birthCandidates and date confidence fields in cards, search and atlas. When resolving a conflict, update the structured flags with the supporting evidence so that stale warnings do not survive.
 - Keep a residence separate from a birthplace. Show the residence only from its source year. Do not infer a building's coordinates from a modern namesake.
 - Keep oral testimony in the encrypted record with the speaker, date received, competing readings and scope of each claim. Count it separately from archival documents. Check the speaker and co-parent references, and avoid inferring a marriage, another surname or a vital date from a parent link.
+- In `researchFiles`, link each open question to the relevant IDs. Verify the archive filters, linked dossiers and catalogue coverage. Use `placeUnderReview` for conflicting locations and check exclusion from the atlas when estimates are off. A catalogue entry documents availability, never a personal event.
 
 ## Additional views and media
 
