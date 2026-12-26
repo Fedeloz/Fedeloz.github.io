@@ -37,6 +37,7 @@ This subdirectory is the private family archive served at /genealogia/. Read thi
 - After importing data from an index, count distinct linked profiles separately from archival entries. Reconcile summary counters with their labels. Cite the register, folio, entry number and field used. Do not equate event and ceremony dates.
 - Preserve earlier evidence when refining a date. Review evidenceCaution, birthCandidates and date confidence fields in cards, search and atlas. When resolving a conflict, update the structured flags with the supporting evidence so that stale warnings do not survive.
 - Keep a residence separate from a birthplace. Show the residence only from its source year. Do not infer a building's coordinates from a modern namesake.
+- Keep oral testimony in the encrypted record with the speaker, date received, competing readings and scope of each claim. Count it separately from archival documents. Check the speaker and co-parent references, and avoid inferring a marriage, another surname or a vital date from a parent link.
 
 ## Additional views and media
 
@@ -45,7 +46,9 @@ This subdirectory is the private family archive served at /genealogia/. Read thi
 - In the encrypted page, preserve `inventory`, `sheetTitles`, `savedImages`, `trips` and `worldOutline` along with the canonical data and stories. Use stable IDs. Append source references to the existing document lists. Verify any numbered cross-references if changing the order of documents or stories.
 - Validate a sample of images against the page in the cited PDF, including the distinction between printed and PDF page numbers. Verify stored media with no external requests. Distinguish a citation in a research file from a direct personal event and a literal index extract from an image of an original record.
 - Check the wheel and fan from several central profiles. Sosa numbers are relative to the selected center. Keep maternal ancestry on the left. Do not assign an unspecified parental role by elimination. Count unique people separately from repeated sectors.
+- Default to the full recorded depth. Traverse recorded parent links without allocating empty slots exponentially. Test deep, shallow and parentless centers, manual depth limits, the home action and zoom on narrow screens.
 - Map only evidence-backed locations, marking uncertain links, non-chronological place pairs, and location precision. Check sources and year labels for every new route. Maintain attribution for [Natural Earth](https://www.naturalearthdata.com/) land outlines. Never use a remote geocoder with private data.
+- Check the world and domestic lists against the route inventory. Keep open questions in `routeDossiers`, validate its story references and test both directions of navigation. Leave undated places and exhibition venues out of animated journeys.
 
 ## Research method
 1. Search parish baptism, marriage and death indexes first. Match parents, spouses, approximate age, locations and siblings, not just surnames.
