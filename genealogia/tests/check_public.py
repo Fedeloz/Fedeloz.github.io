@@ -13,7 +13,7 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://fedeloz.github.io/genealogia/"
-VIEWS = ("", "atlas", "sources", "stories")
+VIEWS = ("", "atlas", "sources", "stories", "circle", "routes", "archive")
 MAP = "cartografia-historica.json"
 
 
@@ -57,7 +57,7 @@ def check_site(page, atlas):
         with urlopen(SITE + suffix, timeout=35) as response:
             check(response.status == 200 and response.read(len(expected) + 1) == expected,
                   "deployment mismatch " + (suffix or "/"))
-    print("OK: all four public routes and map bytes match local files")
+    print("OK: all public routes and map bytes match local files")
 
 
 def check_browser(template, chromium):
