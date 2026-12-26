@@ -13,7 +13,7 @@ This subdirectory is the private family archive served at /genealogia/. Read thi
 - Public GitHub Pages repository: **never** commit plaintext genealogy, living-person data, portrait files that expose private relationships, passwords, credentials, decrypted HTML, GEDCOMs, or sensitive archival requests. No secrets in commit messages, logs, screenshots or URLs. A password-only UI hiding an unencrypted JS payload is NOT sufficient.
 - `genealogia/index.html` is the canonical encrypted wrapper. It uses a fresh random salt and nonce, PBKDF2-HMAC-SHA256 (600,000 iterations), AES-256-GCM and compressed gzip UTF-8 HTML. Preserve those settings and inspect the implementation for the exact envelope before editing. The owner can supply access securely. Never reset or weaken the password without authorization.
 - Decrypt only in a private authorized workspace. Do not pass unlocked data into public tools. Reencrypt before upload. Delete temporary plaintext when appropriate.
-- Fetch the latest branch and blob SHA before editing; avoid overwriting concurrent research. The encrypted archive blob in the 2026-12-25 archive update is `4fe3ddb93d7e4d57977640d681a2b68a240e8347` (historical snapshot only).
+- Fetch the latest branch and blob SHA before editing; avoid overwriting concurrent research. The encrypted archive blob in the 2026-12-26 archive update is `567e448d502a39431a81e3d350e8854ca3796f47` (historical snapshot only).
 - Preserve all existing fields and source records. Inside the decrypted HTML, find the JSON constants `data` and `storyData`; inspect actual schema before changing. Existing fields include `profession`, `professionStatus`, `auditStatus`, and parent-confidence markers.
 - Validate JSON, unique IDs, parent and spouse referential integrity, reciprocal relationship fields, no ancestor cycles, unmatched dates, potential duplicate names, and layout bounds. Never auto-merge same names.
 - Check JavaScript syntax with Node, layout overlap and spouse adjacency; actually test the unlocked site with the owner's authorized access when possible. Verify encrypted payload round-trip and served build bytes after deploy; do not claim browser UI testing based solely on syntax/layout simulation.
@@ -32,6 +32,11 @@ This subdirectory is the private family archive served at /genealogia/. Read thi
 - For changes confined to the public screen, verify that the encrypted envelope and unlocking script remain byte-identical. Separately test the actual private tree when authorized access is available. The public checks cannot verify family relationships, identify every disclosure or prove a successful real unlock.
 - If private access is unavailable, preserve the payload and queue evidence privately with source, location within the record, interpretation, competing identities and the missing test. In the private log distinguish research completed from changes deployed. Keep personal contact details, message IDs and automation configuration out of this repository.
 - Keep the basemap attribution and license. A historical border snapshot is geographic context only. Avoid treating it as evidence of migration or nationality.
+
+## Evidence and counting checks
+- After importing data from an index, count distinct linked profiles separately from archival entries. Reconcile summary counters with their labels. Cite the register, folio, entry number and field used. Do not equate event and ceremony dates.
+- Preserve earlier evidence when refining a date. Review evidenceCaution, birthCandidates and date confidence fields in cards, search and atlas. When resolving a conflict, update the structured flags with the supporting evidence so that stale warnings do not survive.
+- Keep a residence separate from a birthplace. Show the residence only from its source year. Do not infer a building's coordinates from a modern namesake.
 
 ## Research method
 1. Search parish baptism, marriage and death indexes first. Match parents, spouses, approximate age, locations and siblings, not just surnames.
