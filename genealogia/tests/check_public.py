@@ -13,7 +13,7 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://fedeloz.github.io/genealogia/"
-VIEWS = ("", "atlas", "sources", "stories", "circle", "routes", "archive")
+VIEWS = ("", "atlas", "sources", "stories", "circle", "routes", "archive", "stats")
 MAP = "cartografia-historica.json"
 
 
