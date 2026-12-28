@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://fedeloz.github.io/genealogia/"
 VIEWS = ("", "atlas", "sources", "stories", "circle", "routes", "archive", "stats")
 MAP = "cartografia-historica.json"
+ALIASES = ("index.html", "?v=31", "?v=35", "?v=31&view=atlas", "?view=stories&v=31")
 
 
 def check(ok, label):
@@ -23,6 +24,8 @@ def check(ok, label):
 
 
 def check_local(html, atlas):
+    check(f'<link rel="canonical" href="{SITE}">' in html, "canonical URL")
+    check(sorted(p.name for p in ROOT.glob("*.html")) == ["index.html"], "extra HTML entry point")
     script, = re.findall(r"<script>(.*?)</script>", html, re.S)
     match = re.search(r"const payload=(\{[^}]+\});", script)
     check(match, "encrypted envelope missing")
@@ -52,12 +55,12 @@ def check_local(html, atlas):
 
 
 def check_site(page, atlas):
-    for suffix in ["?view=" + v if v else "" for v in VIEWS] + [MAP]:
+    for suffix in ["?view=" + v if v else "" for v in VIEWS] + list(ALIASES) + [MAP]:
         expected = atlas if suffix == MAP else page
         with urlopen(SITE + suffix, timeout=35) as response:
             check(response.status == 200 and response.read(len(expected) + 1) == expected,
                   "deployment mismatch " + (suffix or "/"))
-    print("OK: all public routes and map bytes match local files")
+    print("OK: all routes, old links and map bytes match local files")
 
 
 def check_browser(template, chromium):
@@ -107,6 +110,28 @@ def check_browser(template, chromium):
                 frame = page.frame_locator("iframe")
                 frame.locator("body").filter(has_text=view or "tree").wait_for()
                 check(not page.locator("#password").count() and not errors, "browser error")
+            for suffix in ALIASES:
+                page.goto(origin + suffix)
+                view = "stories" if "view=stories" in suffix else "atlas" if "view=atlas" in suffix else ""
+                check(page.url == origin + ("?view=" + view if view else ""), "legacy link")
+                page.fill("#password", password)
+                page.press("#password", "Enter")
+                frame = page.frame_locator("iframe")
+                frame.locator("body").filter(has_text=view or "tree").wait_for()
+            # Simulate the restricted navigation messages from an opaque iframe.
+            child = page.frames[1]
+            child.evaluate("""() => {
+              addEventListener("message", e => {
+                if(e.data.type==="archive-pop")document.body.textContent=e.data.view
+              })
+              parent.postMessage({type:"archive-view", view:"archive"}, "*")
+            }""")
+            page.wait_for_url(origin + "?view=archive")
+            page.go_back()
+            child.locator("body").filter(has_text="stories").wait_for()
+            page.go_forward()
+            child.locator("body").filter(has_text="archive").wait_for()
+            check(not errors, "navigation error")
             page.close()
             print("OK: synthetic login and routes at width", width)
         browser.close()
